@@ -225,3 +225,82 @@ A feladatunk alapjául a `https://github.com/ultralytics/yolov5` szolgált.
   ros2 run ros_yolo_model card_gen_node
   ```
   
+## 5. `card_augmenter_node`
+
+* ###   Célja: 
+    *  Egy automatizált rendszer kialakítása, amely kártyaképeket kombinál véletlenszerű háttérképekkel
+
+* ###   Fő feladatai:
+    * Kártyaképek és háttérképek betöltése adott mappákból
+    * Kártyák átméretezése, elforgatása és véletlenszerű elhelyezése a háttéren
+    * Az eredmény mentése új képfájlokba
+
+* ###   Osztály fő elemei:
+
+    * Konstruktor:
+      * **Paraméterek**: `cards_dir` (kártyaképek mappa) és `output_dir` (kimeneti mappa)
+      * A kártya- és háttérképek betöltése a megadott mappákból
+      * Input mappa ürességének ellenőrzése
+
+    * `getter` és `setter` metódusok:
+      * Getterek a kártyák, hátterek és az output mappa eléréséhez.
+      * `setCardsDir`: Kártyaképek újr betöltése, átalakítása RGBA formátumba, ha szükséges.
+      * `setOutputDir`: Az output mappa frissítése.
+
+    * Augmentáció:
+      * `augmentCard`: Egy kártyakép véletlenszerű átméretezése, elforgatása, és egy háttérkép véletlenszerű pontjára helyezése.
+        * Átlátszósági csatornával dolgozik, így csak a nem átlátszó pixelek kerülnek rá a háttérre
+      * A kártyák és hátterek arányainak dinamikus kezelése, hogy minden generált kép egyedi legyen
+
+    * Mentés:
+      * `saveGeneratedImage`: A generált képeket JPEG formátumban történe mentése az output mappába, `generated_image_new_X.jpg` formátumú névvel
+
+* ###   Több kártya kezelése:
+
+    * A kártya augmentálása kiterjesztve: minden háttérre véletlenszerűen két kártya elhelyezése
+    * A második kártya véletlenszerű kiválasztása a kártyák listájából
+
+* ###   Főprogram:
+
+    * Az input mappák érvényességének és létezésének ellenőrzése
+    * Az `ROS2` node létrehozása és a `processAllCards` függvény meghívása
+    * Generált képek mentése az `output` mappába
+
+* ###   Hibakezelés:
+
+    * Az üres képek vagy hibás útvonalak esetén figyelmeztetések kiírása az `RCLCPP_ERROR` vagy `RCLCPP_WARN` segítségével
+    * Bármelyik szükséges mappa üressége esetén a program leállítása
+
+* ###   Használat:
+  >Feltételezzük, hogy a workspace `~/ros2_ws/`.
+  ``` bash
+  cd ~/ros2_ws
+  colcon build --packages-select ros_yolo_model --symlink-install
+  ```
+  <details>
+  <summary>Környezet source-olása a futtatás előtt!</summary>
+
+  ``` bash
+  source ~/ros2_ws/install/setup.bash 
+  ```
+  </details>
+
+  A node indítása:
+  ``` r
+  ros2 run ros_yolo_model card_augmenter_node <input_cards> <output_images>
+  ```
+
+  Példa:
+  ``` r
+  ros2 run ros_yolo_model card_augmenter_node /home/ajr/ros2_ws/src/ros_yolo_model/generated_cards /home/ajr/ros2_ws/src/ros_yolo_model/final_cards
+  ```
+
+## 6. `get_package_path` 
+
+* ###   Célja: 
+    *  Egy olyan kiegészítő függvény, melynek segítségével a többi node-ban - ahol szükséges - megkaphatjuk a `package`-ünk elérési útvonalát
+
+* ###   Működése:
+    *  Az `ament_index_cpp` könyvtár `get_package_share_directory()` függvényével megkapjuk a csomagunk megosztott elérési útját. Fájlrendszer navigációs parancsok segítségével innen eljutunk a csomagunk tényleges mappájába. Ezt az útvonalat adja vissza a függvény.
+* ###   Használat:
+  **Ez nem egy tényleges `node`, hanem egy függvény, amely a többi node funkcióinak kibővítése miatt szükséges**
