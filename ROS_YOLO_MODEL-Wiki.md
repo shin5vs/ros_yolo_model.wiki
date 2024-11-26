@@ -60,6 +60,7 @@ A feladatunk alapjául a `https://github.com/ultralytics/yolov5` szolgált.
   ``` r
   ros2 run ros_yolo_model teach_node /home/ajr/ros2_ws/src/ros_yolo_model/dataset /home/ajr/ros2_ws/src/ros_yolo_model/output
   ```
+
 ## 2. `detector_node`
 
 * ###   Célja: 
@@ -117,3 +118,39 @@ A feladatunk alapjául a `https://github.com/ultralytics/yolov5` szolgált.
   ``` r
   ros2 run ros_yolo_model detector.launch.py weights_path:=/home/ajr/ros2_ws/src/ros_yolo_model/model/fifth_train[cards]/weights/best.pt source_type:=camera camera_ip:=https://192.168.0.168:4747 save_results:=true save_dir:=/home/ajr/ros2_ws/src/ros_yolo_model/det_results view_img:=true
   ```
+
+## 3. `video_publisher_node`
+
+* ###   Célja: 
+    * Egy helyi vagy IP-alapú kamera által biztosított videófolyamot olvas be, és az egyes képkockákat ROS 2 topikon keresztül publikálja ´sensor_msgs::msg::Image´ formátumban.
+
+* ###   Működése:
+    * Paraméterek:
+      * `use_camera`: Meghatározza, hogy használjon-e a node kamerát
+      * `camera_id`: A helyi kamera azonosítója
+      * `camera_ip`: Egy IP-alapú kamera elérési útja
+      * `fps`: A publikálás gyakorisága képkockák/másodpercben.
+
+* ###   Főbb funkciók:
+
+    * Node inicializálása:
+      * A node betölti a fent említett paramétereket
+      * Ha a `use_camera` hamis, a csomópont leáll
+
+    * Forrás kiválasztás:
+      * Ha a `camera_ip` paraméter meg van adva, akkor IP-alapú kamera lesz a forrás.
+      * Ha az `camera_ip` üres, akkor helyi kamerát használ
+
+    * Kapcsolódás a kamerához:
+      * A node megpróbálja megnyitni a megadott forrást. Ha nem sikerül, a node logüzenetet küld, majd leáll
+
+    * Időzített publikálás:
+      * A node egy időzítőt állít be az fps alapján, amely rendszeresen meghívja a `publishFrame()` metódust
+
+    * Képkocka publikálása:
+      * A kamerától érkező képkockákat `OpenCV` segítségével dolgozza fel
+      * A képkockát ROS formátumú üzenetté alakítja a `cv_bridge` könyvtárral
+      * A képkockát publikálja az `image` nevű topikra
+
+* ###   Használat:
+**  ## Ez automatikusan hívódik meg, amennyiben a `detector_node`-ban a `source_type` paraméter `camera` értéket kap**
