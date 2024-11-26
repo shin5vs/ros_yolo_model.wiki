@@ -35,6 +35,7 @@ A feladatunk alapjául a `https://github.com/ultralytics/yolov5` szolgált.
     * Hibaellenőrzés
 
 * ###   Használat:
+  >Feltételezzük, hogy a workspace `~/ros2_ws/`.
   ``` bash
   cd ~/ros2_ws
   colcon build --packages-select ros_yolo_model --symlink-install
