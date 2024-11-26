@@ -153,4 +153,75 @@ A feladatunk alapjául a `https://github.com/ultralytics/yolov5` szolgált.
       * A képkockát publikálja az `image` nevű topikra
 
 * ###   Használat:
-  ## **Ez automatikusan hívódik meg, amennyiben a `detector_node`-ban a `source_type` paraméter `camera` értéket kap**
+  **Ez automatikusan hívódik meg, amennyiben a `detector_node`-ban a `source_type` paraméter `camera` értéket kap**
+
+## 4. `card_gen_node`
+
+* ###   Célja: 
+    * Dummy hallgatói- és alkalmazotti kártyák generálása
+
+* ###   Működése:
+    * Bemeneti adatok és sablonok kezelése:
+      A node indulásakor betölti a szükséges adatokat és fájlokat, például:
+        * Kártyák sablonjai (hallgatói- és alkalmazotti sablonok)
+        * Igazolvénykép és vonalkód képek
+        * Attribútumok, mint nevek, ID-k és egyedi kódok
+      A fájlok és útvonalak kezelése a `package_path()` függvénnyel történik, ami dinamikusan meghatározza a csomagon belüli relatív elérési útvonalat
+
+    * Kombinációk generálása:
+      * A node nem használ hagyományos beágyazott ciklusokat, hanem a kombinációk számítását indexelési logika alapján oldja meg. Ez lehetővé teszi:
+        * Az összes lehetséges kombináció gyors generálását a sablonok és attribútumok között
+        * A kód egyszerűsítését és a skálázhatóság növelését
+
+    * Attribútumok pozicionálása és megjelenítése:
+      A `cv::Mat` és a `cv::freetype` könyvtárak segítségével a következő elemek kerülnek megjelenítésre a kártyákon:
+        * **Név:** A megfelelő helyen jelenik meg a sablon típusától függően
+        * **Kártya- és ID-szám:** Egyedi azonosítók a sablon típusához igazított pozíciókban
+        * **Igazolványkép:** A sablon típusának megfelelő elhelyezéssel hallgatói- vagy alkalmazotti kártyákon
+        * **Vonalkód:** Előre generált vonalkód képek pozicionálva
+
+      A sablon és attribútum típusának ellenőrzése feltételes logikával történik, például a `find("student")` metódus segítségével
+
+    * Kimenet mentése:
+      A generált kártyákat a megadott kimeneti könyvtárba menti:
+        * A kártyák neve `card<number>.png` formátumban kerül elmentésre, ahol `<number>` egy növekvő index
+        * A kimeneti könyvtárat a rendszer automatikusan létrehozza, ha az nem létezik
+
+    * Felhasználói értesítések:
+      A node folyamatosan tájékoztatja a felhasználót a következőkről:
+        * A generálás állapota és hibák (például hiányzó fájlok)
+        * A generált kártyák elérési útjai
+
+* ###   Főbb funkciók:
+
+    * Dinamikus kombinációkezelés:
+      * Egyedi algoritmus gondoskodik arról, hogy minden lehetséges attribútumkombináció kártyára kerüljön
+
+    * Sablonok kezelése:
+      * Külön diák- és dolgozói kártya elrendezések támogatottak
+
+    * Skálázhatóság:
+      * Új attribútumok vagy sablonok hozzáadása könnyedén bővíti a generált kártyák számát
+
+    * Hibakezelés:
+      * Hiányzó fájlok esetén a rendszer értesíti a felhasználót, és megakadályozza az érvénytelen kártyák generálását
+
+* ###   Használat:
+  >Feltételezzük, hogy a workspace `~/ros2_ws/`.
+  ``` bash
+  cd ~/ros2_ws
+  colcon build --packages-select ros_yolo_model --symlink-install
+  ```
+  <details>
+  <summary>Környezet source-olása a futtatás előtt!</summary>
+
+  ``` bash
+  source ~/ros2_ws/install/setup.bash 
+  ```
+  </details>
+
+  A node indítása:
+  ``` r
+  ros2 run ros_yolo_model card_gen_node
+  ```
+  
