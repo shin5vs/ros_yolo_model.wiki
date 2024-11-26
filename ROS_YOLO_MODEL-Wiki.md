@@ -70,7 +70,7 @@ A feladatunk alapjául a `https://github.com/ultralytics/yolov5` szolgált.
       * `weights_path`: A detektáláshoz használt modell elérési útvonala
       * `source_type`: A forrás típusa (image, video, camera)
       * `image_path`, `video_path`, `camera_id` vagy `camera_ip`: Annak fügvényében kell megadni a megfelelő paramétert, hogy mit adtunk meg `source_type`-nak
-      * `save_results`: Az eredmény mentésének helye. Amennyiben `false`, nem lehet publikálni a `deteceted_objects` topic-ra`
+      * `save_results`: Az eredmény mentésének helye. Amennyiben `false`, nem lehet publikálni a `deteceted_objects` topic-ra
       * `save_dir`: Ha a `save_results` paraméter `true`, akkor itt adhatjuk meg a mentés helyét, alapértelmezett értéke a `/det_results`
       * `view_img`: Eredmények közvetlen megjelenítése (`true` vagy `false`)
 
