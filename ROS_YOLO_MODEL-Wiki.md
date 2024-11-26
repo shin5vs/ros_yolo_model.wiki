@@ -13,13 +13,17 @@ Az alábbi alfeladatokat igyekeztünk teljesíteni:
 A feladatunk alapjául a `https://github.com/ultralytics/yolov5` szolgált.
 
 # Működése
+
 ## 1. `teach_node`
+
 * ###   Célja: 
     * YOLOv5 modell feltanítása egyedi adatkészlet alapján
+
 * ###   Működése:
     * Paraméterek:
       * `dataset_path`: Az adatkészlet elérési útja, ami tartalmazza a YOLOv5 által megkövetelt data.yaml fájlt is.
       * `model_output_path`: Az eredményként kapott modell kimeneti útvonala, ahol a súlyokat és a tanítás eredményeit tárolja.
+
   * A YOLO modell tanítása:
     * A YOLOv5 hivatalos `train.py` scriptjét egy rendszerszintű parancs (`std::system`) segítségével hívja meg.
     * Ezt a parancsot az alábbiak szerint paraméterezi fel:
@@ -56,4 +60,60 @@ A feladatunk alapjául a `https://github.com/ultralytics/yolov5` szolgált.
   ``` r
   ros2 run ros_yolo_model teach_node /home/ajr/ros2_ws/src/ros_yolo_model/dataset /home/ajr/ros2_ws/src/ros_yolo_model/output
   ```
-## 2. `detector_node`  
+## 2. `detector_node`
+
+* ###   Célja: 
+    * A node célja, hogy különböző forrásokból (kamera, kép, videó) objektumokat detektáljon egy YOLOv5 modell segítségével, és a detektált eredményeket ROS 2 topikon publikálja vagy fájlokba mentse további felhasználásra.
+
+* ###   Működése:
+    * Paraméterek:
+      * `weights_path`: A detektáláshoz használt modell elérési útvonala
+      * `source_type`: A forrás típusa (image, video, camera)
+      * `image_path`, `video_path`, `camera_id` vagy `camera_ip`: Annak fügvényében kell megadni a megfelelő paramétert, hogy mit adtunk meg `source_type`-nak
+      * `save_results`: Az eredmény mentésének helye. Amennyiben `false`, nem lehet publikálni a `deteceted_objects` topic-ra`
+      * `save_dir`: Ha a `save_results` paraméter `true`, akkor itt adhatjuk meg a mentés helyét, alapértelmezett értéke a `/det_results`
+      * `view_img`: Eredmények közvetlen megjelenítése (`true` vagy `false`)
+
+    * Források támogatása:
+      * Kamera: Lokális vagy IP alapú kamera adatainak feldolgozása.
+      * Kép: Egy adott kép gyors elemzése.
+      * Videó: Folyamatos feldolgozás előre rögzített videók esetén.
+
+    * Objektumdetektálás:
+      * A node a **YOLOv5** `detect.py` scriptjét hívja meg a háttérben, miközben több szálon kezeli az adatfeldolgozást.
+
+* ###   Főbb funkciók:
+
+    * Objektumok detektálása:
+      * Kép elemzése: Egy kép elemzése során elmenti az ideiglenes képet, majd meghívja a detektálási parancsot.
+      * Videó elemzése: A teljes videót forrásként használja a YOLO detektáláshoz.
+      * Kameraképek feldolgozása: Az `Image` üzenetek fogadása során egy feldolgozó hurok kerül végrehajtásra.
+
+    * Aszinkron feldolgozás: A képkockákat és adatokat aszinkron módon kezeli, miközben biztosítja, hogy a jelenleg futó folyamat ne akadjon el.
+
+    * Eredmények kezelése és publikálása: A detektálási eredményeket `.txt` fájlokból olvassa ki, amelyeket azután `std_msgs::msg::String` formájában publikál a `/detected_objects` topikon.
+
+    * Kimeneti struktúra: Az eredményeket a mentett `exp` mappák alapján dolgozza fel, és azonosítja a legutóbb frissített eredményeket.
+---------
+* ###   Használat:
+  >Feltételezzük, hogy a workspace `~/ros2_ws/`.
+  ``` bash
+  cd ~/ros2_ws
+  colcon build --packages-select ros_yolo_model --symlink-install
+  ```
+  <details>
+  <summary>Környezet source-olása a futtatás előtt!</summary>
+
+  ``` bash
+  source ~/ros2_ws/install/setup.bash 
+  ```
+  </details>
+
+  A node indítása:
+  ``` r
+  ros2 launch ros_yolo_model detector.launch.py <weights_path> <source_type> <image_path/video_path/camera_ip/camera_id> <save_results> <save_dir> <view_img>
+  ```
+  Példa:
+  ``` r
+  ros2 run ros_yolo_model detector.launch.py weights_path:=/home/ajr/ros2_ws/src/ros_yolo_model/model/fifth_train[cards]/weights/best.pt source_type:=camera camera_ip:=https://192.168.0.168:4747 save_results:=true save_dir:=/home/ajr/ros2_ws/src/ros_yolo_model/det_results view_img:=true
+  ```
