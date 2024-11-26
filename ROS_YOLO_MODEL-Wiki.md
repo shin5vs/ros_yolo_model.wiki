@@ -122,7 +122,7 @@ A feladatunk alapjául a `https://github.com/ultralytics/yolov5` szolgált.
 ## 3. `video_publisher_node`
 
 * ###   Célja: 
-    * Egy helyi vagy IP-alapú kamera által biztosított videófolyamot olvas be, és az egyes képkockákat ROS 2 topikon keresztül publikálja ´sensor_msgs::msg::Image´ formátumban.
+    * Egy helyi vagy IP-alapú kamera által biztosított videófolyamot olvas be, és az egyes képkockákat ROS 2 topikon keresztül publikálja `sensor_msgs::msg::Image` (bgr8) formátumban.
 
 * ###   Működése:
     * Paraméterek:
@@ -153,4 +153,4 @@ A feladatunk alapjául a `https://github.com/ultralytics/yolov5` szolgált.
       * A képkockát publikálja az `image` nevű topikra
 
 * ###   Használat:
-**  ## Ez automatikusan hívódik meg, amennyiben a `detector_node`-ban a `source_type` paraméter `camera` értéket kap**
+  ## **Ez automatikusan hívódik meg, amennyiben a `detector_node`-ban a `source_type` paraméter `camera` értéket kap**
