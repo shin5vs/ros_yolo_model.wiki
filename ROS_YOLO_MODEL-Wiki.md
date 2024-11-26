@@ -31,12 +31,20 @@ Az alábbi alfeladatokat igyekeztünk teljesíteni:
     * Hibaellenőrzés
 
 * ###   Használat:
-  A node indítása:
+  <details>
+  <summary>Source-olás a futtatás előtt</summary>
+
+  ``` bash
+  source ~/ros2_ws/install/setup.bash
   ```
+  </details>
+
+  A node indítása:
+  ``` r
   ros2 run ros_yolo_model teach_node <dataset_path(absolute)> <model_output_path(absolute)>
   ```
   Példa:
-  ```
+  ``` r
   ros2 run ros_yolo_model teach_node /home/ajr/ros2_ws/src/ros_yolo_model/dataset /home/ajr/ros2_ws/src/ros_yolo_model/output
   ```
   
