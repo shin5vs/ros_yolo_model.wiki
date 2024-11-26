@@ -9,12 +9,13 @@ Az alábbi alfeladatokat igyekeztünk teljesíteni:
 * A tanítást úgy elvégezni, hogy meg is különböztesse az említett kártyákat. Script írása "dummy kártyák" generálására, illetve azok véletlenszerű elhelyezésére képeken. Ezekből adathalmaz készítése.
 
 # Működése
-1. `teach_node.cpp`
-  * Célja: YOLOv5 modell feltanítása egyedi adatkészlet alapján
-  * Működés:
+## 1. `teach_node.cpp`
+* ###   Célja: 
+    * YOLOv5 modell feltanítása egyedi adatkészlet alapján
+* ###   Működése:
     * Paraméterek:
-      1. `dataset_path`: Az adatkészlet elérési útja, ami tartalmazza a YOLOv5 által megkövetelt data.yaml fájlt.
-      2. `model_output_path`: Az eredményként kapott modell kimeneti útvonala, ahol a súlyokat és a tanítás eredményeit tárolja.
+      * `dataset_path`: Az adatkészlet elérési útja, ami tartalmazza a YOLOv5 által megkövetelt data.yaml fájlt.
+      * `model_output_path`: Az eredményként kapott modell kimeneti útvonala, ahol a súlyokat és a tanítás eredményeit tárolja.
   * A YOLO modell tanítása:
     * A YOLOv5 hivatalos `train.py` scriptjét egy rendszerszintű parancs (`std::system`) segítségével hívja meg.
     * Ezt a parancsot az alábbiak szerint paraméterezi fel:
@@ -24,18 +25,18 @@ Az alábbi alfeladatokat igyekeztünk teljesíteni:
       * Korábbi súlyok használata: Kiindulási pontként a `fifth_train[cards]` előzőleg betanított modell súlyait használja
       * Hiperparaméterek: `hyp.yaml` fájl segítségével további finomhangolás végzése
 
-###   Főbb funkciók:
-    1. Node inicializálás
-    2. Tanítási folyamat
-    3. Hibaellenőrzés
+* ###   Főbb funkciók:
+    * Node inicializálás
+    * Tanítási folyamat
+    * Hibaellenőrzés
 
-###   Használat:
+* ###   Használat:
   A node indítása:
   ```
-ros2 run ros_yolo_model teach_node <dataset_path(absolute)> <model_output_path(absolute)>
+  ros2 run ros_yolo_model teach_node <dataset_path(absolute)> <model_output_path(absolute)>
   ```
   Példa:
   ```
-ros2 run ros_yolo_model teach_node /home/ajr/ros2_ws/src/ros_yolo_model/dataset /home/ajr/ros2_ws/src/ros_yolo_model/output
+  ros2 run ros_yolo_model teach_node /home/ajr/ros2_ws/src/ros_yolo_model/dataset /home/ajr/ros2_ws/src/ros_yolo_model/output
   ```
   
