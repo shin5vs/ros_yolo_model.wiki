@@ -599,7 +599,7 @@ Skálázás (scale): 0.5
 <h3>Eredmények</h3>
 Pontosság (mAP@0.5): 0.704 az összes osztályra  
 
-<h3>Kiválasztott objektumok felismerési metrikái</h3>:
+<h3>Kiválasztott objektumok felismerési metrikái</h3>
 Aeroplane: 0.74  
 Bird: 0.68  
 TV Monitor: 0.71  
