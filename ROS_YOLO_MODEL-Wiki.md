@@ -445,7 +445,56 @@ Az opt.yaml és hyp.yaml módosítások után a tanulási görbék azt mutatják
 <h3>Következtetés</h3>
 A harmadik tanítás során az epoch szám növelése elősegítette a modell stabilabb teljesítményét. Az összesített mAP érték (0.655) továbbra is megbízható eredményeket mutat, különösen az egyes osztályokra vetítve, mint például az Aeroplane és Train. Az osztályok közötti összetévesztések csökkentése és a gyengébben teljesítő osztályok további finomhangolása a következő lépések közé tartozik.
 
-## Negyedik tanítás
+## Negyedik tanítás:
+A negyedik tanítás során két új osztályt, a **hallgatói kártya** és az **alkalmazotti kártya** osztályokat adtuk hozzá a modellhez. Ezekhez a **`card_augmenter_node`** és a **`card_gen_node`** segítségével készítettünk új adatokat, amelyeket hozzáfűztünk az alapobjektumokat tartalmazó datasethez. A cél az volt, hogy a modell megkülönböztesse a két kártyatípust, azonban a tanítás nem hozott kielégítő eredményeket, mivel a modell gyakran összekeverte a két osztályt.
+
+### **Paraméterek**
+- **Batch méret**: 16  
+- **Epoch**: 30  
+- **Tanulási ráta**:  
+  - `lr0`: 0.001  
+  - `lrf`: 0.01  
+- **Momentum**: 0.937  
+- **Weight decay**: 0.0005  
+- **IOU threshold**: `iou_t`: 0.2  
+
+### **Augmentációk**:
+- **Mosaic**: 1.0  
+- **Flip horizontálisan** (fliplr): 0.5  
+- **Eltolás** (translate): 0.1  
+- **Skálázás** (scale): 0.5  
+
+### **Eredmények**
+- **Pontosság (mAP@0.5)**: 0.697 az összes osztályra  
+- **Kiválasztott objektumok felismerési metrikái**:
+  - Aeroplane: 0.75  
+  - Bird: 0.63  
+  - Train: 0.83  
+  - Hallgatói kártya: 1.0  (nem valós)
+  - Alkalmazotti kártya: 1.0  (nem valós)
+
+### **Megfigyelések**
+
+* **Confusion Matrix**:  A mátrix elemzéséből egyértelműen látható, hogy a modell nem tudta megfelelően megkülönböztetni az új kártyaosztályokat. Bár az alapobjektumok, például az "Aeroplane" és a "Train" osztályok felismerése továbbra is viszonylag jó maradt, a kártyák között jelentős átfedés tapasztalható.
+
+<div align="center">
+  <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/fourth_train%5Bcards%5D/confusion_matrix.png" alt="confusion_matrix" width="650" height="500"/>
+</div>
+
+* **Precision-Recall görbe**: Az új kártyaosztályokhoz nem mutatható ki érdemi teljesítmény a görbén, mivel ezeknél az osztályoknál mind a precízió, mind a recall értékei nullák maradtak. Ez alacsony generalizációs képességre utal az új osztályok esetében.
+
+<div align="center">
+  <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/fourth_train%5Bcards%5D/PR_curve.png" alt="PR_curve" width="800" height="500"/>
+</div>
+
+* **Tanulási görbék**: A tanulási görbék alapján a modell gyorsan konvergált, azonban az új osztályok nem lettek megfelelően tanítva. Az augmentációk ellenére az osztályok megkülönböztetése nem sikerült.
+
+### **Következtetés**
+A negyedik tanítás azt mutatta, hogy az új osztályok felismeréséhez további adatminőségbeli fejlesztésekre van szükség. A hallgatói- és alkalmazotti kártyák esetében nagyobb mennyiségű, egyértelműen megcímkézett adatra lenne szükség. Az osztályok közötti megkülönböztetés érdekében fontolóra kell venni az augmentációk finomhangolását, valamint a tanulási hiperparaméterek további optimalizálását.
+
+
+
+## Ötödik tanítás
 
 ## Hatodik tanítás:
  Mivel az előző modelleken a hallgatói- és alkalmazotti kártyák megkülöböztetése kívánnivalót hagyott maga után, új koncepcióhoz fordultunk. A `card_gen_node` segítségével legenerált dummy kártyákból kettőt helyeztünk véletlenszerű képekre, véletlenszerű pozíciókban, akár egymást átfedve a `card_augmenter_node` segítségével. A cél a kártyák pontosabb felismerésének elérése volt, a többi általános objektum felismerési pontosságának megtartásával.
@@ -486,3 +535,6 @@ A PR-görbén látható, hogy az osztályok teljesítménye változó. Az osztá
 
 <h3>Következtetés</h3>
 A hatodik tanítás sikertelennek könyvelhető el. A modell nem fejlődött, már nem csak keveri a hallgatói- és alkalmazotti kártyákat, hanem mindkét címkét ráteszi. Ebből a konklúzió voható le, hogy kizárólag az új megközelítésből származó dataset-hez adott kártyás képek megfelelőek, tehát azok, amin minden szereplő osztály jelölve van. Így a következő tanítás során eltávolítjuk a dataset-ből ezen két kártyaosztály felismerését zavaró képhalmazt.
+
+## Hetedik tanítás
+
