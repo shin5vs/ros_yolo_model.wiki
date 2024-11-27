@@ -79,6 +79,7 @@ A feladatunk alapjául a `https://github.com/ultralytics/yolov5` szolgált.
       * Kamera: Lokális vagy IP alapú kamera adatainak feldolgozása.
       * Kép: Egy adott kép gyors elemzése.
       * Videó: Folyamatos feldolgozás előre rögzített videók esetén.
+      >**WSL**-ben `device id` beállítása (pl.: /dev/video0 ) a `usbipd` package segítségével valósulhat meg, natív Linux rendszereken erre nincs szükség. A package elérhetősége: **https://github.com/dorssel/usbipd-win/wiki/WSL-support**
 
     * Objektumdetektálás:
       * A node a **YOLOv5** `detect.py` scriptjét hívja meg a háttérben, miközben több szálon kezeli az adatfeldolgozást.
@@ -231,7 +232,7 @@ A feladatunk alapjául a `https://github.com/ultralytics/yolov5` szolgált.
     *  Egy automatizált rendszer kialakítása, amely kártyaképeket kombinál véletlenszerű háttérképekkel
 
 * ###   Fő feladatai:
-    * Kártyaképek és háttérképek betöltése adott mappákból
+    * Kártyaképek és háttérképek betöltése adott mappákból (A használt hátterek az `img/background_samples` mappában találhatóak.)
     * Kártyák átméretezése, elforgatása és véletlenszerű elhelyezése a háttéren
     * Az eredmény mentése új képfájlokba
 
@@ -257,7 +258,7 @@ A feladatunk alapjául a `https://github.com/ultralytics/yolov5` szolgált.
 
 * ###   Több kártya kezelése:
 
-    * A kártya augmentálása kiterjesztve: minden háttérre véletlenszerűen két kártya elhelyezése
+    * A kártya augmentálása kiterjesztve: minden háttérre véletlenszerűen két kártya elhelyezése (csak egy is lehetséges)
     * A második kártya véletlenszerű kiválasztása a kártyák listájából
 
 * ###   Főprogram:
@@ -304,3 +305,6 @@ A feladatunk alapjául a `https://github.com/ultralytics/yolov5` szolgált.
     *  Az `ament_index_cpp` könyvtár `get_package_share_directory()` függvényével megkapjuk a csomagunk megosztott elérési útját. Fájlrendszer navigációs parancsok segítségével innen eljutunk a csomagunk tényleges mappájába. Ezt az útvonalat adja vissza a függvény.
 * ###   Használat:
   **Ez nem egy tényleges `node`, hanem egy függvény, amely a többi node funkcióinak kibővítése miatt szükséges**
+
+# Tanítási eredmények, tapasztalatok
+## Dataset
