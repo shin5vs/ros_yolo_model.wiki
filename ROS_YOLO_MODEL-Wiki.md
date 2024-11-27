@@ -492,9 +492,52 @@ A negyedik tanítás során két új osztályt, a **hallgatói kártya** és az 
 ### **Következtetés**
 A negyedik tanítás azt mutatta, hogy az új osztályok felismeréséhez további adatminőségbeli fejlesztésekre van szükség. A hallgatói- és alkalmazotti kártyák esetében nagyobb mennyiségű, egyértelműen megcímkézett adatra lenne szükség. Az osztályok közötti megkülönböztetés érdekében fontolóra kell venni az augmentációk finomhangolását, valamint a tanulási hiperparaméterek további optimalizálását.
 
+## Ötödik tanítás:
+Az ötödik tanítás során a korábbi modellek tanulságait alapul véve további finomhangolást végeztünk, különös tekintettel a hallgatói és alkalmazotti kártyák felismerésére. A dataset további augmentációval bővült, amely a kártyák pontosabb megkülönböztetésére fókuszált. Az osztályok közötti konzisztencia növelésére külön hangsúlyt fektettünk a hiperparaméterek optimalizálása során. 
 
+<h3>Paraméterek</h3>
+**Batch méret**: 16  
+**Epoch**: 40  
+**Tanulási ráta**: `lr0`: 0.001, `lrf`: 0.01  
+**Momentum**: 0.937  
+**Weight decay**: 0.0005  
+**IOU threshold**: `iou_t`: 0.2  
 
-## Ötödik tanítás
+<h3>Augmentációk:</h3>
+
+**Mosaic**: 1.0  
+**Flip horizontálisan**: 0.5  
+**Eltolás**: 0.1  
+**Skálázás**: 0.5  
+
+<h3>Eredmények</h3>
+**Pontosság (mAP@0.5)**: 0.668 az összes osztályra  
+
+<h3>Kiválasztott objektumok felismerési metrikái:</h3>
+**Aeroplane**: 0.75  
+**Bird**: 0.63  
+**TV Monitor**: 0.70  
+**Train**: 0.83  
+**Hallgatói kártya**: 0.92  
+
+<h3>Megfigyelések</h3>
+
+- **Confusion Matrix**: A hallgatói és alkalmazotti kártyák osztályozása jelentősen javult a korábbi tanításokhoz képest. Bár az általános mAP enyhén emelkedett, bizonyos osztályok, mint például a "Chair" és "Bottle", továbbra is alacsony pontosságot mutattak.  
+
+<div align="center">
+  <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/fifth_train%5Bcards%5D/confusion_matrix.png" alt="confusion_matrix" width="650" height="500"/>
+</div>
+
+- **Precision-Recall görbe**: A PR-görbe alapján megfigyelhető, hogy a hallgatói és alkalmazotti kártyák felismerése a finomhangolásoknak köszönhetően kiemelkedő teljesítményt mutatott, ugyanakkor az általános objektumok, például a "Bottle" és "Chair", még mindig fejlesztést igényelnek.  
+
+<div align="center">
+  <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/fifth_train%5Bcards%5D/PR_curve.png" alt="PR_curve" width="800" height="500"/>
+</div>
+
+- **Tanulási görbék**: Az új augmentációk bevezetése pozitív hatást gyakorolt a modell konvergenciájára. A kártyák felismerési pontosságának javulását jól tükrözik a tanulási görbék.
+
+<h3>Következtetés</h3>
+A modell teljesítménye (mAP@0.5: 0.668) az előző tanításokhoz képest jelentős javulást mutatott, különösen a hallgatói és alkalmazotti kártyák osztályainak felismerésében. Bár az osztályok közötti teljesítmény különbsége továbbra is kihívás, az augmentációs technikák sikeresen növelték a modell pontosságát. 
 
 ## Hatodik tanítás:
  Mivel az előző modelleken a hallgatói- és alkalmazotti kártyák megkülöböztetése kívánnivalót hagyott maga után, új koncepcióhoz fordultunk. A `card_gen_node` segítségével legenerált dummy kártyákból kettőt helyeztünk véletlenszerű képekre, véletlenszerű pozíciókban, akár egymást átfedve a `card_augmenter_node` segítségével. A cél a kártyák pontosabb felismerésének elérése volt, a többi általános objektum felismerési pontosságának megtartásával.
@@ -510,9 +553,9 @@ Weight decay: 0.0005
 IOU threshold: iou_t: 0.2
 <h3>Augmentációk</h3>
 Mosaic: 1.0
-Flip horizontálisan (fliplr): 0.5
-Eltolás (translate): 0.1
-Skálázás (scale): 0.5
+Flip horizontálisan : 0.5
+Eltolás : 0.1
+Skálázás : 0.5
 
 <h3>Eredmények</h3>
 Pontosság (mAP@0.5): 0.677 az összes osztályra
