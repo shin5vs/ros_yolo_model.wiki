@@ -308,9 +308,20 @@ A feladatunk alapjául a `https://github.com/ultralytics/yolov5` szolgált.
 
 # Tanítási eredmények, tapasztalatok
 ## Dataset
-A roboflow segítségével történt a labeling, az alaposztályok a PASCAL VOC 2012 dataset-ből származnak, a többi képet is ezek segítségével generáltuk és raktuk rá a kártyákat. Tanítástól függően ~13.000-14.000 kép nagyságú datasetet használtunk, ettől csak pár esetben tértünk el tesztelés céljából. A főbb tanítások, amiket részletezni fogunk, 70% train és 30% valid splittel történtek, test set-et nem alkalmaztunk. A nagyon sikertelen tanításokat nem részletezzük, maximum említés szintjén, ha az tanulságos volt és hasznos információkat tudtunk meg belőlük.
+A roboflow segítségével történt a labeling, az alaposztályok a `PASCAL VOC 2012` dataset-ből származnak, a többi képet is ezek segítségével generáltuk és raktuk rá a kártyákat. Tanítástól függően ~13.000-14.000 kép nagyságú datasetet használtunk, ettől csak pár esetben tértünk el tesztelés céljából. A főbb tanítások, amiket részletezni fogunk, 70% train és 30% valid splittel történtek, test set-et nem alkalmaztunk. A nagyon sikertelen tanításokat nem részletezzük, maximum említés szintjén, ha az tanulságos volt és hasznos információkat tudtunk meg belőlük.
 ## Első tanítás:
 Az alapobjektumokra irányuló első tanítás célja az volt, hogy jobban megértsük a tanítás menetét, a YOLOv5 modellel való munkát, valamint az egyedi hiperparaméterek beállításainak hatásait. Ezen kívül az optimális batch és epoch számok meghatározása, valamint az eredmények értékelésének elsajátítása is fontos része volt a folyamatnak. A tanítás során különös figyelmet fordítottunk az objektumok közötti megkülönböztetés finomhangolására. Itt még nem voltak se hallgatói, se alkalmazotti kártyák a datasetben.
+
+<table align="center">
+  <tr>
+    <td>
+       <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/first_train/labels.jpg" alt="labels.jpg" width="500" height="450"/>
+   </td>
+   <td>
+       <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/first_train/F1_curve.png" alt="F1_curve.png" width="500" height="450"/>
+   </td>
+  </tr>
+</table>
 
 <h3>Paraméterek</h3>
 Batch méret: 16
@@ -334,30 +345,19 @@ Train: 0.904
 Sheep: 0.75
 <h3>Megfigyelések</h3>
 
-* Confusion matrix: A mátrix alapján az alapobjektumok (pl. aeroplane, train) relatív pontossága kiemelkedő volt, ugyanakkor néhány osztály esetében, mint például a "chair" vagy "bottle", alacsonyabb felismerési pontosságot tapasztaltunk.
+* **Confusion matrix**: A mátrix alapján az alapobjektumok (pl. aeroplane, train) relatív pontossága kiemelkedő volt, ugyanakkor néhány osztály esetében, mint például a "chair" vagy "bottle", alacsonyabb felismerési pontosságot tapasztaltunk.
 
-<table align ="center">
-  <tr>
-    <td>
-      <img src="img/first_train/confusion_matrix.png" alt="confusion_matrix" width="300" height="300"/>
-    </td>
-  </tr>
-</table>
+<div align ="center">
+  <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/first_train/confusion_matrix.png" alt="confusion_matrix.png" width="500" height="500"/>
+</div>
 
-* Precision-Recall görbe: Az egyes osztályok felismerése között eltérő teljesítmény mutatkozott meg. A Train osztály magas precízióval és recall értékkel rendelkezett, míg például a Chair alacsonyabb teljesítményt mutatott.
+* **Precision-Recall** görbe: Az egyes osztályok felismerése között eltérő teljesítmény mutatkozott meg. A Train osztály magas precízióval és recall értékkel rendelkezett, míg például a Chair alacsonyabb teljesítményt mutatott.
 
-<table align ="center">
-  <tr>
-    <td>
-      <img src="img/first_train/PR_curve.png" alt="PR_curve" width="300" height="300"/>
-    </td>
-  </tr>
-</table>
+<div align ="center">
+  <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/first_train/PR_curve.png" alt="PR_curve" width="800" height="500"/>
+</div>
 
-* Tanulási görbék: Az opt.yaml és a hyp.yaml beállítások alapján gyors konvergenciát figyeltünk meg, ami arra utal, hogy a tanítás során a modell gyorsan alkalmazkodott az adatokhoz.
-
-
-Köszönöm az észrevételt! Akkor pontosítok az elemzésen, és figyelek arra, hogy csak az alapobjektumok kerüljenek említésre. Íme az új változat:
+* **Tanulási görbék**: Az opt.yaml és a hyp.yaml beállítások alapján gyors konvergenciát figyeltünk meg, ami arra utal, hogy a tanítás során a modell gyorsan alkalmazkodott az adatokhoz.
 
 ## Második tanítás:
 Ebben a tanítási lépésben az első modell további finomhangolására összpontosítottunk, kizárólag az alapobjektumokkal. Az új hiperparaméterek célja az volt, hogy javítsuk az általános teljesítményt és az osztályok közötti különbségtételt, különösen az alacsonyabb pontosságot mutató osztályok esetében.
@@ -385,18 +385,21 @@ Train: 0.894
 Sheep: 0.728
 <h3>Megfigyelések</h3>
 
-* Confusion Matrix:
-A mátrix alapján több osztályban tapasztaltunk előrelépést az első tanításhoz képest. Az "Aeroplane" és "Train" osztályok továbbra is magas teljesítményt mutattak, azonban a "Chair" és "Bottle" osztályok felismerése még mindig fejlesztést igényel.
+* **Confusion Matrix**: A mátrix alapján több osztályban tapasztaltunk előrelépést az első tanításhoz képest. Az "Aeroplane" és "Train" osztályok továbbra is magas teljesítményt mutattak, azonban a "Chair" és "Bottle" osztályok felismerése még mindig fejlesztést igényel.
 
-<table align="center"> <tr> <td> <img src="img/second_train/confusion_matrix.png" alt="confusion_matrix" width="300" height="300"/> </td> </tr> </table>
+<div align ="center">
+  <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/second_train/confusion_matrix.png" alt="confusion_matrix.png" width="500" height="500"/>
+</div>
 
-* Precision-Recall Görbe:
-A PR-görbén jól látható, hogy bizonyos osztályok, például a "Train" és "Aeroplane", magas precízióval és recall értékekkel rendelkeztek, míg a "Chair" és "Sofa" osztályok teljesítménye alacsonyabb volt.
+* **Precision-Recall** görbe: A PR-görbén jól látható, hogy bizonyos osztályok, például a "Train" és "Aeroplane", magas precízióval és recall értékekkel rendelkeztek, míg a "Chair" és "Sofa" osztályok teljesítménye alacsonyabb volt.
 
-<table align="center"> <tr> <td> <img src="img/second_train/PR_curve.png" alt="PR_curve" width="300" height="300"/> </td> </tr> </table>
+<div align ="center">
+  <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/second_train/PR_curve.png" alt="PR_curve" width="800" height="500"/>
+</div>
 
-* Tanulási görbék:
-Az opt.yaml és hyp.yaml beállítások módosítása után gyorsabb konvergencia figyelhető meg, jelezve a modell jobb alkalmazkodását az adatokhoz. Az augmentációk (mosaic és fliplr) jelentős hatást gyakoroltak a modell teljesítményére.
+* **Tanulási görbék**: Az opt.yaml és hyp.yaml beállítások módosítása után gyorsabb konvergencia figyelhető meg, jelezve a modell jobb alkalmazkodását az adatokhoz. Az augmentációk (mosaic és fliplr) jelentős hatást gyakoroltak a modell teljesítményére.
 
 <h3>Következtetés</h3>
-A második tanítás során a modell összteljesítménye (mAP@0.5: 0.656) enyhén csökkent az első tanításhoz képest (mAP@0.5: 0.672), valószínűleg az alacsonyabb epochs miatt. Azonban bizonyos osztályok, mint például a "Train" és "Aeroplane", jelentős javulást mutattak. További finomhangolás szükséges az alacsonyabb teljesítményt mutató osztályok javítására.
+A második tanítás során a modell összteljesítménye (mAP@0.5: 0.656) enyhén csökkent az első tanításhoz képest (mAP@0.5: 0.672), valószínűleg az alacsonyabb epochszám miatt. Azonban bizonyos osztályok, mint például a "Train" és "Aeroplane", jelentős javulást mutattak. További finomhangolás szükséges az alacsonyabb teljesítményt mutató osztályok javítására.
+
+## Harmadik tanítás:
