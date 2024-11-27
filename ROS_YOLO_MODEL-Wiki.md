@@ -612,13 +612,13 @@ Alkalmazotti kártya: 0.82
 * **Confusion Matrix**: A mátrix azt mutatta, hogy a kártyás osztályok megkülönböztetése jelentősen javult a korábbi tanításokhoz képest. Ugyanakkor néhány Pascal VOC osztály, mint például a "Chair" és "Sofa", még mindig alacsony pontossággal került felismerésre.  
 
 <div align="center">
-  <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/seventh_train%5Bcards%5D/confusion_matrix.png" alt="confusion_matrix" width="650" height="500"/>
+  <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/seventh_train%5Bfinal%5D/confusion_matrix.png" alt="confusion_matrix" width="650" height="500"/>
 </div>
 
 * **Precision-Recall görbe**: Az általános PR-görbe azt mutatta, hogy a modell nagyjából kiegyensúlyozott teljesítményt nyújtott, különösen a kártyák osztályaira nézve. A "Train" és "Aeroplane" osztályok szintén kiváló teljesítményt értek el.  
 
 <div align="center">
-  <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/seventh_train%5Bcards%5D/PR_curve.png" alt="PR_curve" width="800" height="500"/>
+  <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/seventh_train%5Bfinal%5D/PR_curve.png" alt="PR_curve" width="800" height="500"/>
 </div>
 
 * **Tanulási görbék**: Az új adathalmaz és a finomhangolt hiperparaméterek alapján a modell gyors konvergenciát mutatott, ami az augmentációk sikeres alkalmazására és az adatok minőségére utal.
