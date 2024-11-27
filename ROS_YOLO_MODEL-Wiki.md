@@ -496,29 +496,29 @@ A negyedik tanítás azt mutatta, hogy az új osztályok felismeréséhez továb
 Az ötödik tanítás során a korábbi modellek tanulságait alapul véve további finomhangolást végeztünk, különös tekintettel a hallgatói és alkalmazotti kártyák felismerésére. A dataset további augmentációval bővült, amely a kártyák pontosabb megkülönböztetésére fókuszált. Az osztályok közötti konzisztencia növelésére külön hangsúlyt fektettünk a hiperparaméterek optimalizálása során. 
 
 <h3>Paraméterek</h3>
-**Batch méret**: 16  
-**Epoch**: 40  
-**Tanulási ráta**: `lr0`: 0.001, `lrf`: 0.01  
-**Momentum**: 0.937  
-**Weight decay**: 0.0005  
-**IOU threshold**: `iou_t`: 0.2  
+Batch méret: 16  
+Epoch: 40  
+Tanulási ráta: `lr0`: 0.001, `lrf`: 0.01  
+Momentum: 0.937  
+Weight decay: 0.0005  
+IOU threshold: `iou_t`: 0.2  
 
 <h3>Augmentációk:</h3>
 
-**Mosaic**: 1.0  
-**Flip horizontálisan**: 0.5  
-**Eltolás**: 0.1  
-**Skálázás**: 0.5  
+Mosaic: 1.0  
+Flip horizontálisan: 0.5  
+Eltolás: 0.1  
+Skálázás: 0.5  
 
 <h3>Eredmények</h3>
-**Pontosság (mAP@0.5)**: 0.668 az összes osztályra  
+Pontosság (mAP@0.5): 0.668 az összes osztályra  
 
 <h3>Kiválasztott objektumok felismerési metrikái:</h3>
-**Aeroplane**: 0.75  
-**Bird**: 0.63  
-**TV Monitor**: 0.70  
-**Train**: 0.83  
-**Hallgatói kártya**: 0.92  
+Aeroplane: 0.75  
+Bird: 0.63  
+TV Monitor: 0.70  
+Train: 0.83  
+Hallgatói kártya: 0.92  
 
 <h3>Megfigyelések</h3>
 
@@ -579,5 +579,64 @@ A PR-görbén látható, hogy az osztályok teljesítménye változó. Az osztá
 <h3>Következtetés</h3>
 A hatodik tanítás sikertelennek könyvelhető el. A modell nem fejlődött, már nem csak keveri a hallgatói- és alkalmazotti kártyákat, hanem mindkét címkét ráteszi. Ebből a konklúzió voható le, hogy kizárólag az új megközelítésből származó dataset-hez adott kártyás képek megfelelőek, tehát azok, amin minden szereplő osztály jelölve van. Így a következő tanítás során eltávolítjuk a dataset-ből ezen két kártyaosztály felismerését zavaró képhalmazt.
 
-## Hetedik tanítás
+## Hetedik tanítás:
+Ebben a tanításban csak a Pascal VOC dataset képeit és az általunk generált kártyás képeket használtuk, amelyek mindegyikén minden osztály korrekt módon fel volt címkézve. Az új adathalmaz célja az volt, hogy a modell jobban meg tudja különböztetni a hallgatói és alkalmazotti kártyákat, valamint az általános Pascal VOC osztályok felismerése is optimalizálva legyen. 
+
+<h3>Paraméterek</h3>
+Batch mére*: 16  
+Epochok száma: 25  
+Tanulási ráta: lr0: 0.001, lrf: 0.01  
+Momentum: 0.937  
+Weight decay: 0.0005  
+IOU threshold: iou_t: 0.2  
+**Augmentációk**:
+Mosaic: 1.0  
+Flip horizontálisan (fliplr): 0.5  
+Eltolás (translate): 0.1  
+Skálázás (scale): 0.5  
+
+<h3>Eredmények</h3>
+Pontosság (mAP@0.5): 0.704 az összes osztályra  
+**Kiválasztott objektumok felismerési metrikái**:
+Aeroplane: 0.74  
+Bird: 0.68  
+TV Monitor: 0.71  
+Train: 0.86  
+Hallgatói kártya: 0.80  
+Alkalmazotti kártya: 0.82  
+
+<h3>Megfigyelések</h3>
+* **Confusion Matrix**: A mátrix azt mutatta, hogy a kártyás osztályok megkülönböztetése jelentősen javult a korábbi tanításokhoz képest. Ugyanakkor néhány Pascal VOC osztály, mint például a "Chair" és "Sofa", még mindig alacsony pontossággal került felismerésre.  
+
+<div align="center">
+  <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/seventh_train/confusion_matrix.png" alt="confusion_matrix" width="650" height="500"/>
+</div>
+
+* **Precision-Recall görbe**: Az általános PR-görbe azt mutatta, hogy a modell nagyjából kiegyensúlyozott teljesítményt nyújtott, különösen a kártyák osztályaira nézve. A "Train" és "Aeroplane" osztályok szintén kiváló teljesítményt értek el.  
+
+<div align="center">
+  <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/seventh_train/PR_curve.png" alt="PR_curve" width="800" height="500"/>
+</div>
+
+* **Tanulási görbék**: Az új adathalmaz és a finomhangolt hiperparaméterek alapján a modell gyors konvergenciát mutatott, ami az augmentációk sikeres alkalmazására és az adatok minőségére utal.
+
+<h3>Következtetés</h3>
+* A hetedik tanítás eredményei alapján elmondható, hogy a hallgatói és alkalmazotti kártyák felismerési képessége jelentősen javult (hallgatói kártya mAP: 0.80, alkalmazotti kártya mAP: 0.82).  
+* A Pascal VOC osztályoknál az általános mAP@0.5: 0.704 érték pozitív előrelépésnek számít, azonban további finomhangolás szükséges néhány alacsonyabb pontosságú osztály, például a "Chair" és "Sofa" javítása érdekében. Több képpel javítható lehetne az alulreprezentált osztályok teljesítése.
+
+>Példa a 7. model működésére:
+
+<table align="center">
+  <tr>
+    <td>
+       <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/examples/example1.jpg" alt="example1.jpg" width="300" height="300"/>
+   </td>
+   <td>
+       <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/examples/example2.jpg" alt="example2.jpg" width="300" height="300"/>
+   </td>
+   <td>
+       <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/examples/example3.jpg" alt="example3.jpg" width="300" height="300"/>
+   </td>
+  </tr>
+</table>
 
