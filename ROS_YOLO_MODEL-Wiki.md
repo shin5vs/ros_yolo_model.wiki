@@ -348,7 +348,7 @@ Sheep: 0.75
 * **Confusion matrix**: A mátrix alapján az alapobjektumok (pl. aeroplane, train) relatív pontossága kiemelkedő volt, ugyanakkor néhány osztály esetében, mint például a "chair" vagy "bottle", alacsonyabb felismerési pontosságot tapasztaltunk.
 
 <div align ="center">
-  <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/first_train/confusion_matrix.png" alt="confusion_matrix.png" width="500" height="500"/>
+  <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/first_train/confusion_matrix.png" alt="confusion_matrix.png" width="650" height="500"/>
 </div>
 
 * **Precision-Recall** görbe: Az egyes osztályok felismerése között eltérő teljesítmény mutatkozott meg. A Train osztály magas precízióval és recall értékkel rendelkezett, míg például a Chair alacsonyabb teljesítményt mutatott.
@@ -388,7 +388,7 @@ Sheep: 0.728
 * **Confusion Matrix**: A mátrix alapján több osztályban tapasztaltunk előrelépést az első tanításhoz képest. Az "Aeroplane" és "Train" osztályok továbbra is magas teljesítményt mutattak, azonban a "Chair" és "Bottle" osztályok felismerése még mindig fejlesztést igényel.
 
 <div align ="center">
-  <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/second_train/confusion_matrix.png" alt="confusion_matrix.png" width="500" height="500"/>
+  <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/second_train/confusion_matrix.png" alt="confusion_matrix.png" width="650" height="500"/>
 </div>
 
 * **Precision-Recall** görbe: A PR-görbén jól látható, hogy bizonyos osztályok, például a "Train" és "Aeroplane", magas precízióval és recall értékekkel rendelkeztek, míg a "Chair" és "Sofa" osztályok teljesítménye alacsonyabb volt.
@@ -403,3 +403,46 @@ Sheep: 0.728
 A második tanítás során a modell összteljesítménye (mAP@0.5: 0.656) enyhén csökkent az első tanításhoz képest (mAP@0.5: 0.672), valószínűleg az alacsonyabb epochszám miatt. Azonban bizonyos osztályok, mint például a "Train" és "Aeroplane", jelentős javulást mutattak. További finomhangolás szükséges az alacsonyabb teljesítményt mutató osztályok javítására.
 
 ## Harmadik tanítás:
+A harmadik tanítási lépés során tovább finomhangoltuk az első modellünket. A cél az volt, hogy javítsuk az általános felismerési teljesítményt az alacsonyabb pontosságot mutató osztályok esetében, valamint tovább csökkentsük a különböző objektumosztályok közötti összetévesztést. Ehhez módosítottunk néhány hiperparamétert és augmentációt, valamint növeltük az epoch számot a hosszabb tanítás érdekében.
+
+<h3>Paraméterek</h3>
+Batch méret: 16
+Epoch: 50
+Tanulási ráta:
+lr0: 0.001
+lrf: 0.01
+Momentum: 0.937
+Weight decay: 0.0005
+IOU threshold: iou_t: 0.2
+<h3>Augmentációk</h3>
+Mosaic: 1.0
+Flip horizontálisan (fliplr): 0.5
+Eltolás (translate): 0.1
+Skálázás (scale): 0.5
+
+<h3>Eredmények</h3>
+Pontosság (mAP@0.5): 0.655 az összes osztályra
+<h3>Kiválasztott objektumok felismerési metrikái:</h3>
+Aeroplane: 0.73
+Bird: 0.64
+TV Monitor: 0.65
+Train: 0.78
+Sheep: 0.72
+
+<h3>Megfigyelések</h3>
+
+* **Confusion Matrix**: A mátrix alapján jelentős fejlődést tapasztaltunk néhány osztály teljesítményében, például az Aeroplane és Train osztályokban, azonban néhány osztály, mint a Chair vagy Sofa, továbbra is fejlesztést igényel. Az osztályok közötti összetévesztések száma csökkent.
+<div align="center"> <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/third_train/confusion_matrix.png" alt="confusion_matrix.png" width="650" height="500"/> </div>
+
+* **Precision-Recall** görbe:
+A PR-görbén látható, hogy az osztályok teljesítménye változó. Az Aeroplane és Train osztályok továbbra is kiemelkedően teljesítenek, míg például a Bottle és Chair osztályok teljesítménye alacsonyabb maradt.
+<div align="center"> <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/third_train/PR_curve.png" alt="PR_curve.png" width="800" height="500"/> </div>
+
+* **Tanulási görbék**:
+Az opt.yaml és hyp.yaml módosítások után a tanulási görbék azt mutatják, hogy a modell konvergenciája javult. Az augmentációk, mint például a Mosaic és a Fliplr, pozitívan befolyásolták a tanítási folyamatot.
+<div align="center"> <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/third_train/results.png" alt="results.png" width="800" height="500"/> </div>
+
+<h3>Következtetés</h3>
+A harmadik tanítás során az epoch szám növelése elősegítette a modell stabilabb teljesítményét. Az összesített mAP érték (0.655) továbbra is megbízható eredményeket mutat, különösen az egyes osztályokra vetítve, mint például az Aeroplane és Train. Az osztályok közötti összetévesztések csökkentése és a gyengébben teljesítő osztályok további finomhangolása a következő lépések közé tartozik.
+
+## Negyedik tanítás
