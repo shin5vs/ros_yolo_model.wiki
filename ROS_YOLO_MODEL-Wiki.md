@@ -355,3 +355,48 @@ Sheep: 0.75
 </table>
 
 * Tanulási görbék: Az opt.yaml és a hyp.yaml beállítások alapján gyors konvergenciát figyeltünk meg, ami arra utal, hogy a tanítás során a modell gyorsan alkalmazkodott az adatokhoz.
+
+
+Köszönöm az észrevételt! Akkor pontosítok az elemzésen, és figyelek arra, hogy csak az alapobjektumok kerüljenek említésre. Íme az új változat:
+
+## Második tanítás:
+Ebben a tanítási lépésben az első modell további finomhangolására összpontosítottunk, kizárólag az alapobjektumokkal. Az új hiperparaméterek célja az volt, hogy javítsuk az általános teljesítményt és az osztályok közötti különbségtételt, különösen az alacsonyabb pontosságot mutató osztályok esetében.
+
+<h3>Paraméterek</h3>
+Batch méret: 16
+Epoch: 20
+Tanulási ráta: lr0: 0.001, lrf: 0.01
+Momentum: 0.937
+Weight decay: 0.0005
+IOU threshold: iou_t: 0.2
+<h3>Augmentációk:</h3>
+
+Mosaic: 1.0
+Flip horizontálisan (fliplr): 0.5
+Eltolás (translate): 0.1
+Skálázás (scale): 0.5
+<h3>Eredmények</h3>
+Pontosság (mAP@0.5): 0.656 az összes osztályra
+Kiválasztott objektumok felismerési metrikái:
+Aeroplane: 0.779
+Bird: 0.664
+TV Monitor: 0.671
+Train: 0.894
+Sheep: 0.728
+<h3>Megfigyelések</h3>
+
+* Confusion Matrix:
+A mátrix alapján több osztályban tapasztaltunk előrelépést az első tanításhoz képest. Az "Aeroplane" és "Train" osztályok továbbra is magas teljesítményt mutattak, azonban a "Chair" és "Bottle" osztályok felismerése még mindig fejlesztést igényel.
+
+<table align="center"> <tr> <td> <img src="img/second_train/confusion_matrix.png" alt="confusion_matrix" width="300" height="300"/> </td> </tr> </table>
+
+* Precision-Recall Görbe:
+A PR-görbén jól látható, hogy bizonyos osztályok, például a "Train" és "Aeroplane", magas precízióval és recall értékekkel rendelkeztek, míg a "Chair" és "Sofa" osztályok teljesítménye alacsonyabb volt.
+
+<table align="center"> <tr> <td> <img src="img/second_train/PR_curve.png" alt="PR_curve" width="300" height="300"/> </td> </tr> </table>
+
+* Tanulási görbék:
+Az opt.yaml és hyp.yaml beállítások módosítása után gyorsabb konvergencia figyelhető meg, jelezve a modell jobb alkalmazkodását az adatokhoz. Az augmentációk (mosaic és fliplr) jelentős hatást gyakoroltak a modell teljesítményére.
+
+<h3>Következtetés</h3>
+A második tanítás során a modell összteljesítménye (mAP@0.5: 0.656) enyhén csökkent az első tanításhoz képest (mAP@0.5: 0.672), valószínűleg az alacsonyabb epochs miatt. Azonban bizonyos osztályok, mint például a "Train" és "Aeroplane", jelentős javulást mutattak. További finomhangolás szükséges az alacsonyabb teljesítményt mutató osztályok javítására.
