@@ -308,3 +308,50 @@ A feladatunk alapjául a `https://github.com/ultralytics/yolov5` szolgált.
 
 # Tanítási eredmények, tapasztalatok
 ## Dataset
+A roboflow segítségével történt a labeling, az alaposztályok a PASCAL VOC 2012 dataset-ből származnak, a többi képet is ezek segítségével generáltuk és raktuk rá a kártyákat. Tanítástól függően ~13.000-14.000 kép nagyságú datasetet használtunk, ettől csak pár esetben tértünk el tesztelés céljából. A főbb tanítások, amiket részletezni fogunk, 70% train és 30% valid splittel történtek, test set-et nem alkalmaztunk. A nagyon sikertelen tanításokat nem részletezzük, maximum említés szintjén, ha az tanulságos volt és hasznos információkat tudtunk meg belőlük.
+## Első tanítás:
+Az alapobjektumokra irányuló első tanítás célja az volt, hogy jobban megértsük a tanítás menetét, a YOLOv5 modellel való munkát, valamint az egyedi hiperparaméterek beállításainak hatásait. Ezen kívül az optimális batch és epoch számok meghatározása, valamint az eredmények értékelésének elsajátítása is fontos része volt a folyamatnak. A tanítás során különös figyelmet fordítottunk az objektumok közötti megkülönböztetés finomhangolására. Itt még nem voltak se hallgatói, se alkalmazotti kártyák a datasetben.
+
+<h3>Paraméterek</h3>
+Batch méret: 16
+Epoch: 100
+Tanulási ráta: lr0: 0.001, lrf: 0.01
+momentum: 0.937
+weight_decay: 0.0005
+iou_t: 0.2
+Augmentáció:
+mosaic: 1.0
+fliplr: 0.5
+translate: 0.1
+scale: 0.5
+<h3>Eredmények</h3>
+Pontosság (mAP@0.5): 0.672 az összes osztályra
+<h3>Kiválasztott objektumok felismerési metrikái:</h3>
+Aeroplane: 0.73
+Bird: 0.66
+TV Monitor: 0.701
+Train: 0.904
+Sheep: 0.75
+<h3>Megfigyelések</h3>
+
+* Confusion matrix: A mátrix alapján az alapobjektumok (pl. aeroplane, train) relatív pontossága kiemelkedő volt, ugyanakkor néhány osztály esetében, mint például a "chair" vagy "bottle", alacsonyabb felismerési pontosságot tapasztaltunk.
+
+<table align ="center">
+  <tr>
+    <td>
+      <img src="img/first_train/confusion_matrix.png" alt="confusion_matrix" width="300" height="300"/>
+    </td>
+  </tr>
+</table>
+
+* Precision-Recall görbe: Az egyes osztályok felismerése között eltérő teljesítmény mutatkozott meg. A Train osztály magas precízióval és recall értékkel rendelkezett, míg például a Chair alacsonyabb teljesítményt mutatott.
+
+<table align ="center">
+  <tr>
+    <td>
+      <img src="img/first_train/PR_curve.png" alt="PR_curve" width="300" height="300"/>
+    </td>
+  </tr>
+</table>
+
+* Tanulási görbék: Az opt.yaml és a hyp.yaml beállítások alapján gyors konvergenciát figyeltünk meg, ami arra utal, hogy a tanítás során a modell gyorsan alkalmazkodott az adatokhoz.
