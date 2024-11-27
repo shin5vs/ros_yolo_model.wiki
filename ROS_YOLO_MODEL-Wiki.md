@@ -446,3 +446,43 @@ Az opt.yaml és hyp.yaml módosítások után a tanulási görbék azt mutatják
 A harmadik tanítás során az epoch szám növelése elősegítette a modell stabilabb teljesítményét. Az összesített mAP érték (0.655) továbbra is megbízható eredményeket mutat, különösen az egyes osztályokra vetítve, mint például az Aeroplane és Train. Az osztályok közötti összetévesztések csökkentése és a gyengébben teljesítő osztályok további finomhangolása a következő lépések közé tartozik.
 
 ## Negyedik tanítás
+
+## Hatodik tanítás:
+ Mivel az előző modelleken a hallgatói- és alkalmazotti kártyák megkülöböztetése kívánnivalót hagyott maga után, új koncepcióhoz fordultunk. A `card_gen_node` segítségével legenerált dummy kártyákból kettőt helyeztünk véletlenszerű képekre, véletlenszerű pozíciókban, akár egymást átfedve a `card_augmenter_node` segítségével. A cél a kártyák pontosabb felismerésének elérése volt, a többi általános objektum felismerési pontosságának megtartásával.
+
+<h3>Paraméterek</h3>
+Batch méret: 4
+Epoch: 40
+Tanulási ráta:
+lr0: 0.01
+lrf: 0.01
+Momentum: 0.937
+Weight decay: 0.0005
+IOU threshold: iou_t: 0.2
+<h3>Augmentációk</h3>
+Mosaic: 1.0
+Flip horizontálisan (fliplr): 0.5
+Eltolás (translate): 0.1
+Skálázás (scale): 0.5
+
+<h3>Eredmények</h3>
+Pontosság (mAP@0.5): 0.677 az összes osztályra
+<h3>Kiválasztott objektumok felismerési metrikái:</h3>
+Alkalmazotti kártya: 0.97
+Hallgatói kártya: 0.98
+Train: 0.81
+Cat: 0.75
+Bottle: 0.46
+Chair: 0.45
+
+<h3>Megfigyelések</h3>
+
+* **Confusion Matrix**: A mátrix alapján jelentős változás nem történt. Az osztályok közötti összetévesztések száma enyhén, de csökkent.
+<div align="center"> <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/sixth_train[cards]/confusion_matrix.png" alt="confusion_matrix.png" width="650" height="500"/> </div>
+
+* **Precision-Recall** görbe:
+A PR-görbén látható, hogy az osztályok teljesítménye változó. Az osztálygörbék nem különülnek el egymástól, mivel nem volt elég példány az egyes osztályokból.
+<div align="center"> <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/sixth_train[cards]/PR_curve.png" alt="PR_curve.png" width="800" height="500"/> </div>
+
+<h3>Következtetés</h3>
+A hatodik tanítás sikertelennek könyvelhető el. A modell nem fejlődött, már nem csak keveri a hallgatói- és alkalmazotti kártyákat, hanem mindkét `bounding-box`-ot ráteszi. Ebből a konklúzió voható le, hogy kizárólag az új megközelítésből származó dataset-hez adott kártyás képek megfelelőek, tehát azok, amin minden szereplő osztály jelölve van. Így a következő tanítás során eltávolítjuk a dataset-ből ezen két kártyaosztály felismerését zavaró képhalmazt.
