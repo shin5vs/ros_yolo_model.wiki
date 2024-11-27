@@ -478,11 +478,11 @@ Chair: 0.45
 <h3>Megfigyelések</h3>
 
 * **Confusion Matrix**: A mátrix alapján jelentős változás nem történt. Az osztályok közötti összetévesztések száma enyhén, de csökkent.
-<div align="center"> <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/sixth_train[cards]/confusion_matrix.png" alt="confusion_matrix.png" width="650" height="500"/> </div>
+<div align="center"> <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/sixth_train%5Bcards%5D/confusion_matrix.png" alt="confusion_matrix.png" width="650" height="500"/> </div>
 
 * **Precision-Recall** görbe:
 A PR-görbén látható, hogy az osztályok teljesítménye változó. Az osztálygörbék nem különülnek el egymástól, mivel nem volt elég példány az egyes osztályokból.
-<div align="center"> <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/sixth_train[cards]/PR_curve.png" alt="PR_curve.png" width="800" height="500"/> </div>
+<div align="center"> <img src="https://github.com/SlayM4yd4y/ros_yolo_model/blob/master/img/sixth_train%5Bcards%5D/PR_curve.png" alt="PR_curve.png" width="800" height="500"/> </div>
 
 <h3>Következtetés</h3>
 A hatodik tanítás sikertelennek könyvelhető el. A modell nem fejlődött, már nem csak keveri a hallgatói- és alkalmazotti kártyákat, hanem mindkét `bounding-box`-ot ráteszi. Ebből a konklúzió voható le, hogy kizárólag az új megközelítésből származó dataset-hez adott kártyás képek megfelelőek, tehát azok, amin minden szereplő osztály jelölve van. Így a következő tanítás során eltávolítjuk a dataset-ből ezen két kártyaosztály felismerését zavaró képhalmazt.
